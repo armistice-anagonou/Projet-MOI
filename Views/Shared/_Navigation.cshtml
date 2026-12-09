@@ -1,0 +1,22 @@
+@{
+    var chemin = (Context.Request.Path.Value ?? "/").TrimEnd('/').ToLowerInvariant();
+
+    var liens = new[]
+    {
+        (Url: "/", Texte: "Accueil"),
+        (Url: "/a-propos", Texte: "À propos"),
+        (Url: "/contact", Texte: "Contact")
+    };
+}
+
+<nav aria-label="Navigation principale">
+    <ul>
+        @foreach (var lien in liens)
+        {
+            var actif = lien.Url.TrimEnd('/') == chemin;
+            <li>
+                <a href="@lien.Url" aria-current="@(actif ? "page" : null)">@lien.Texte</a>
+            </li>
+        }
+    </ul>
+</nav>

@@ -6,6 +6,12 @@
 # dotenv files
 .env
 
+# Base de données locale
+*.db
+*.db-shm
+*.db-wal
+
+
 # User-specific files
 *.rsuser
 *.suo

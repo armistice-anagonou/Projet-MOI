@@ -3,11 +3,20 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>@ViewData["Title"] - Moi</title>
-    <link rel="stylesheet" href="~/css/site.css" />
+    <title>@ViewData["Title"] | Armistice ANAGONOU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&family=Raleway:wght@300;700&family=Roboto:wght@400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
 </head>
 <body>
-    <main>
+    <header class="site-header">
+        <a class="site-nom" href="/">Armistice</a>
+        <partial name="_Navigation" />
+        <partial name="_Reseaux" />
+    </header>
+
+    <main class="site-contenu">
         @RenderBody()
     </main>
 </body>
