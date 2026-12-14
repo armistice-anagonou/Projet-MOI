@@ -1,0 +1,17 @@
+@model Moi.Models.ErreurViewModel
+
+@{
+    ViewData["Title"] = Model.Titre;
+}
+
+<section class="erreur" data-aos="fade-up">
+    <img class="erreur__image"
+         src="@Url.Content("~/img/" + Model.Image)"
+         alt="@Model.TexteAlternatif"
+         width="320"
+         height="320" />
+    <h1>@Model.Titre</h1>
+    <p>@Model.Message</p>
+    <a class="bouton"
+       href="/">Retour à l'accueil</a>
+</section>

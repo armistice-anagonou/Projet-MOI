@@ -1,12 +1,13 @@
 @{
     ViewData["Title"] = "Développeur .NET backend";
+    ViewData["SansPied"] = true;
 }
 
 <section class="hero">
-    <img class="hero__image" src="~/img/hero.jpg" alt="Armistice ANAGONOU travaillant sur son ordinateur" width="1344" height="756" fetchpriority="high" />
-    <div class="hero__texte">
+    <img class="hero__image" src="~/img/hero.jpg" alt="Armistice ANAGONOU travaillant sur son ordinateur" width="1344" height="756" fetchpriority="high" data-aos="fade-in" />
+    <div class="hero__texte" data-aos="zoom-out" data-aos-delay="100">
         <h1>Armistice ANAGONOU</h1>
         <p>Développeur .NET backend</p>
-        <a class="bouton" href="/contact">Me contacter</a>
+        <a class="bouton" href="/contact">Contactez-moi</a>
     </div>
 </section>

@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using Moi.Models;
 
 namespace Moi.Data;
 
@@ -8,4 +9,6 @@ public class AppDbContext : DbContext
     {
         
     }
+
+    public DbSet<MessageContact> Messages => Set<MessageContact>();
 }

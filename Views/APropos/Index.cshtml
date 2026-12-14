@@ -1,0 +1,76 @@
+@model IReadOnlyList<Moi.Models.Competence>
+@{
+    ViewData["Title"] = "À propos";
+}
+
+<div class="apropos-page">
+    <section class="apropos" aria-labelledby="titre-apropos">
+        <header class="titre-section" data-aos="fade-up">
+            <h1 id="titre-apropos">À propos</h1>
+            <p>Mon parcours et ma façon de concevoir des applications backend.</p>
+        </header>
+
+        <div class="apropos__corps" data-aos="fade-up" data-aos-delay="100">
+            <img class="apropos__photo" src="~/img/apropos.jpg"
+                 alt="Portrait d'Armistice ANAGONOU, la main sous le menton" width="400" height="500" />
+
+            <div class="apropos__texte">
+                <h2>Développeur .NET backend</h2>
+                <p class="apropos__accroche">Je conçois des applications web, des APIs et des outils backend avec
+                    C#&nbsp;et&nbsp;.NET.</p>
+
+                    <ul class="apropos__faits">
+                        <li><span><strong>Spécialité&nbsp;:</strong> Développement backend</span></li>
+                        <li><span><strong>Technologies&nbsp;:</strong> C# et .NET</span></li>
+                        <li><span><strong>Formation&nbsp;:</strong> Mathématiques, Informatique et Applications</span></li>
+                        <li><span><strong>Collaboration&nbsp;:</strong> Missions freelance et opportunités en
+                            entreprise</span></li>
+                        </ul>
+
+                        <p>Mon parcours a commencé bien avant mes premières lignes de code, en démontant des ordinateurs par
+                            pure curiosité. Cette envie de comprendre ce qui se passe «&nbsp;sous le capot&nbsp;» ne m'a jamais
+                            quitté.</p>
+
+                            <p>Après avoir exploré le développement web en autodidacte et consolidé mes bases en mathématiques, j'ai
+                                choisi de me spécialiser dans le backend avec C# et .NET, où je m'exprime le mieux pour bâtir des
+                                architectures solides, des APIs fiables et des applications capables de monter en charge.</p>
+
+                                <p>Aujourd'hui, je mets cette exigence au service de projets concrets, avec un souci constant de clarté,
+                                    de performance et de fiabilité.</p>
+
+                                </div>
+                            </section>
+
+                            <section class="competences" aria-labelledby="titre-competences">
+                                <header class="titre-section" data-aos="fade-up">
+                                    <h2 id="titre-competences">Compétences</h2>
+                                    <p>Les technologies que j'utilise au quotidien.</p>
+                                </header>
+
+                                <ul class="competences__grille">
+                                    @for (var i = 0; i < Model.Count; i++)
+                                    {
+                                        var competence = Model[i];
+                                        <li class="competence" data-aos="fade-up" data-aos-delay="@((i % 4) * 100)">
+                                            <span class="competence__icone">
+                                                <img src="@Url.Content("~/img/competences/" + competence.Icone + ".svg")" alt="" width="30"
+                                                     height="30" />
+                                            </span>
+                                            <span class="competence__texte">
+                                                <span class="competence__nom">@competence.Nom</span>
+                                                <span class="competence__niveau">
+                                                    <span class="niveau" aria-hidden="true">
+                                                        @for (var n = 1; n <= 4; n++)
+                                                        {
+                                                            <span
+                                                            class="niveau__trait@(n <= (int)competence.Niveau ? " niveau__trait--actif" : "")"></span>
+                                                        }
+                                                    </span>
+                                                    @competence.NomNiveau
+                                                </span>
+                                            </span>
+                                        </li>
+                                    }
+                                </ul>
+                            </section>
+                        </div>

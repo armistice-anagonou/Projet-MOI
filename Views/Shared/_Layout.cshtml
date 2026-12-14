@@ -6,18 +6,44 @@
     <title>@ViewData["Title"] | Armistice ANAGONOU</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&family=Raleway:wght@300;700&family=Roboto:wght@400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400&family=Raleway:wght@300;700&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/aos/aos.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <noscript>
+        <style>
+            .chargement { display: none; }
+            [data-aos] { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
 </head>
 <body>
+    <div id="chargement" class="chargement" aria-hidden="true"></div>
+
     <header class="site-header">
         <a class="site-nom" href="/">Armistice</a>
         <partial name="_Navigation" />
         <partial name="_Reseaux" />
+        <button type="button" id="menu-bouton" class="menu-bouton" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal">
+            <span class="menu-bouton__barre"></span>
+            <span class="menu-bouton__barre"></span>
+            <span class="menu-bouton__barre"></span>
+        </button>
     </header>
 
     <main class="site-contenu">
         @RenderBody()
     </main>
+
+    @if (ViewData["SansPied"] is not true)
+    {
+        <partial name="_Footer" />
+    }
+
+    <a href="#" id="remonter" class="remonter" aria-label="Revenir en haut de la page">
+        <svg aria-hidden="true" viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5"/></svg>
+    </a>
+
+    <script src="~/lib/aos/aos.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
 </body>
 </html>

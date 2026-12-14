@@ -9,6 +9,8 @@ public class HomeController : Controller
         return View();
     }
 
+    public IActionResult Test() => throw new Exception("Test");
+
 
     
 }
